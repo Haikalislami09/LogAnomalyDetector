@@ -1,0 +1,16 @@
+Jan 01 15:30:52 hostname sshd[1234]: Accepted password for root from 127.0.0.1 port 12345 ssh2
+Jan 01 15:31:01 hostname sshd[1234]: Failed password for root from 10.0.0.5 port 12345 ssh2
+Jan 01 15:31:10 hostname sshd[1234]: Accepted password for root from 192.168.1.100 port 12345 ssh2
+Jan 01 05:44:20 hostname sshd[1234]: Accepted password for user1 from 203.0.113.1 port 12345 ssh2
+Jan 01 15:31:25 hostname sshd[1234]: Failed password for admin from 104.244.42.1 port 12345 ssh2
+Jan 01 15:31:32 hostname sshd[1234]: Accepted password for admin from 127.0.0.1 port 12345 ssh2
+Jan 01 05:15:41 hostname sshd[1234]: Failed password for test123 from 172.16.0.10 port 12345 ssh2
+Jan 01 04:05:53 hostname sshd[1234]: Failed password for test123 from 203.0.113.1 port 12345 ssh2
+Jan 01 01:00:54 hostname sshd[1234]: Accepted password for user1 from 172.16.0.10 port 12345 ssh2
+Jan 01 15:32:00 hostname sshd[1234]: Failed password for user1 from 104.244.42.1 port 12345 ssh2
+Jan 01 15:32:12 hostname sshd[1234]: Failed password for root from 172.16.0.10 port 12345 ssh2
+Jan 01 04:04:23 hostname sshd[1234]: Failed password for admin from 203.0.113.1 port 12345 ssh2
+Jan 01 15:32:24 hostname sshd[1234]: Accepted password for invaliduser from 203.0.113.1 port 12345 ssh2
+Jan 01 15:32:34 hostname sshd[1234]: Failed password for root from 127.0.0.1 port 12345 ssh2
+Jan 01 15:32:44 hostname sshd[1234]: Failed password for user1 from 192.168.1.100 port 12345 ssh2
+Jan 01 15:32:50 hostname sshd[1234]: Failed password for admin from 127.0.0.1 port 12345 ssh2

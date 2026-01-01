@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monitoring Anomali Realtime</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+    <div class="container">
+        <h1>LOG ANOMALY DETECTOR</h1>
+        <p>KELOMPOK 5</p>
+        
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Cari user, IP, atau anomali...">
+            <button class="refresh-btn" onclick="manualRefresh()">Refresh</button>
+        </div>
+        
+        <div class="box">
+            <h2 class="lert">BE AWARE!</h2>
+            <h2><i class="fa-solid fa-triangle-exclamation" style="color: white;"></i></h2>
+        </div>
+        <div class="lst"></div>
+        <ul id="alertList">
+            {% for alert in alerts %}
+            <li class="alert">{{ alert }}</li>
+            {% endfor %}
+            {% if not alerts %}
+            <li class="normal">Saat ini belum ada alert!</li>
+            {% endif %}
+        </ul>
+        
+        <div class="boxlg">
+            <h2 class="lg">DISPLAY LOG</h2>
+            <h2><i class="fa-brands fa-ubuntu" style="color: white;"></i></h2>
+        </div>
+        <div class="lst"></div>
+        <ul id="logList">
+            {% for log in logs %}
+                <li class="normal">{{ log }}</li>
+            {% endfor %}
+            {% if not logs %}
+                <li class="normal">Belum ada log terdeteksi!</li>
+            {% endif %}
+        </ul>
+    </div>
+
+    <script>
+            setInterval(function() {
+            location.reload();
+        }, 10000);
+
+        document.getElementById('searchInput').addEventListener('input', function() {
+            var filter = this.value.toLowerCase();  
+            filterList('alertList', filter);       
+            filterList('logList', filter);         
+        });
+
+        // Fungsi filter list (loop tiap li, sembunyikan kalau tidak match)
+        function filterList(listId, filter) {
+            var list = document.getElementById(listId);
+            var items = list.getElementsByTagName('li');
+            for (var i = 0; i < items.length; i++) {  // Perulangan
+                var text = items[i].textContent.toLowerCase();
+                if (text.includes(filter)) {  // Kondisi if
+                    items[i].style.display = ''; 
+                } else {
+                    items[i].style.display = 'none';  
+                }
+            }
+        }
+        function manualRefresh() {
+            location.reload();
+        }
+    </script>
+</body>
+</html>

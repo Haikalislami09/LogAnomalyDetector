@@ -1,0 +1,124 @@
+/* static/style.css - Style modern clean untuk monitoring */
+
+body {
+    background-color: #f4f7fa;  /* Abu muda lembut */
+    color: #333;                /* Teks hitam gelap */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;  /* Font modern mudah dibaca */
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);  /* Shadow ringan untuk kedalaman */
+}
+
+h1 {
+    color: #007bff;             
+    text-align: center;
+    font-size: 2em;
+    margin-bottom: 20px;
+}
+
+.lst {
+    color: #0056b3;             /* Biru gelap untuk subjudul */
+    border-bottom: 2px solid #007bff;
+    padding-bottom: 10px;
+    margin-top: 10px;
+}
+
+.search-box {
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.search-box input {
+    width: 300px;
+    padding: 10px;
+    border: 1px solid #ced4da;
+    border-radius: 5px;
+    font-size: 1em;
+}
+
+.refresh-btn {
+    padding: 10px 20px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-left: 10px;
+}
+
+.refresh-btn:hover {
+    background-color: #0056b3;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+li {
+    background-color: #f8f9fa;
+    margin: 10px 0;
+    padding: 15px;
+    border-radius: 5px;
+    transition: transform 0.2s, box-shadow 0.2s;  /* Transisi smooth untuk hover */
+}
+
+li:hover {
+    transform: scale(1.02);     /* Membesar sedikit saat hover */
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.alert {
+    border-left: 5px solid #dc3545;  /* Merah untuk alert */
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+.box{
+    background-color: red;
+    padding: 5px 10px;
+    border-radius: 5px;
+    justify-content: space-between;
+    display: flex;
+}
+
+.boxlg{
+    background-color: green;
+    padding: 5px 10px;
+    border-radius: 5px;
+    justify-content: space-between;
+    display: flex;
+}
+
+.lert{
+    color: white;
+}
+.lg{
+    color: white;
+}
+
+.normal {
+    border-left: 5px solid #28a745;  /* Hijau untuk log normal */
+    background-color: #d4edda;
+    color: #155724;
+}
+
+p {
+    text-align: center;
+    color: #6c757d;
+    font-size: 1.1em;
+}
+
+/* Responsive untuk HP */
+@media (max-width: 768px) {
+    .container { padding: 15px; }
+    .search-box input { width: 100%; }
+}
