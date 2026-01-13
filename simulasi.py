@@ -18,7 +18,7 @@ print("Menulis ke:", LOG_PATH)
 print("Tekan Ctrl+C untuk berhenti\n")
 
 anomali_terakhir = time.time()
-interval_anomali_baru = random.randint(25, 30) 
+interval_anomali_baru = 5
 
 
 ip_jahat = random.choice(ip_luar)
@@ -29,7 +29,7 @@ while True:
     trigger_new_rule = (current_time - anomali_terakhir > interval_anomali_baru)
     if trigger_new_rule:
         anomali_terakhir = current_time
-        interval_anomali_baru = random.randint(25, 30)  
+        interval_anomali_baru = random.randint(8, 12)  
     
     if random.random() < 0.2 or trigger_new_rule: 
         now = datetime.now().replace(hour=random.randint(0, 5), minute=random.randint(0, 59))  
@@ -74,4 +74,4 @@ while True:
         failed_burst_count = 0  # Reset setelah burst
     
     # Tunggu normal 5-15 detik
-    time.sleep(random.randint(5, 15))
+    time.sleep(5)

@@ -1,5 +1,4 @@
-# detector.py
-import time  # Built-in, kegunaan: Delay (sleep) dan waktu.
+import time 
 from parse import parse_line  # Import fungsi dari parse.py.
 from trainmodel import is_anomali  # Import dari trainmodel.py.
 from alert import kirim_alert  # Import dari alert.py.
@@ -21,33 +20,31 @@ failed_counts = {}
 open('parsed_logs.txt', 'w').close()  # Buat/kosongkan file parsed_logs.txt.
 open('alerts.txt', 'w').close()  # Buat/kosongkan alerts.txt.
 
-while True:  # Loop tak terbatas (realtime).
+while True: 
     try:
-        with open(LOG_PATH, 'r') as f:  # Buka log file.
-            for line in f:  # Loop tiap baris.
-                line_stripped = line.strip()  # Bersihkan.
-                if line_stripped in last_lines:  # Jika sudah proses, skip.
+        with open(LOG_PATH, 'r') as f: 
+            for line in f:  
+                line_stripped = line.strip()  
+                if line_stripped in last_lines:  
                     continue
-                last_lines.add(line_stripped)  # Tambah ke set.
+                last_lines.add(line_stripped)  
                 
-                log = parse_line(line)  # Parse baris.
-                if log:  # Jika valid.
-                    # --- BARU: Simpan parsed log ke file (append) ---
-                    with open('parsed_logs.txt', 'a') as plog:  # Buka file.
-                        plog.write(f"{log['timestamp']} | {log['event_type']} | {log['user']} | {log['ip']}\n")  # Tulis format sederhana.
+                log = parse_line(line)  
+                if log:  
                     
-                    # Update counter login gagal.
+                    with open('parsed_logs.txt', 'a') as plog:
+                        plog.write(f"{log['timestamp']} | {log['event_type']} | {log['user']} | {log['ip']}\n")
+                    
                     if log['event_type'] == 'FAILED_LOGIN':
                         ip = log['ip']
-                        if ip not in failed_counts:  # Jika IP baru, init 0.
+                        if ip not in failed_counts:  
                             failed_counts[ip] = 0
-                        failed_counts[ip] += 1  # Tambah 1.
+                        failed_counts[ip] += 1 
                     
-                    # Cek anomali.
                     is_anom, alasan = is_anomali(log, failed_counts)
-                    if is_anom:  # Jika ya, kirim alert.
+                    if is_anom: 
                         pesan = f"{alasan} | {log['timestamp']} | User: {log['user']} | IP: {log['ip']}"
-                        kirim_alert(pesan, use_wa=True)  # Ubah False jika tidak mau WA.
+                        kirim_alert(pesan, use_wa=True) 
     
     except PermissionError:  # Error izin.
         print("❌ ERROR: Tidak punya izin baca /var/log/auth.log")
